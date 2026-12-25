@@ -276,6 +276,40 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .kf-line span{font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
 
+/* SECTION: pay box */
+.pay-box{background:#fffaf3;border:1px solid #f3e0c8;border-radius:16px;padding:14px;margin:0 0 12px;text-align:left}
+.pay-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:#8a6b90;font-weight:650}
+.pay-head b{color:var(--price);font-size:18px;font-weight:750}
+.pay-qr{width:190px;max-width:72%;margin:10px auto 8px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #f1e4ef}
+.pay-qr img{display:block;width:100%;height:auto}
+.pay-qr.qr-fail{display:flex;align-items:center;justify-content:center;min-height:120px;padding:10px;text-align:center}
+.pay-qr.qr-fail::after{content:"收款码加载失败，请加客服 QQ";font-size:12px;color:var(--muted)}
+.pay-tip{font-size:11.5px;color:#8a6b90;margin:0;line-height:1.65}
+.pay-tip b{color:var(--brand-dark)}
+
+/* SECTION: receipt */
+.receipt{background:#fffdf9;border:1px dashed #e3c6d8;border-radius:16px;padding:14px;text-align:left;margin:0 0 12px}
+.receipt-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.receipt-brand{font-size:12px;font-weight:700;color:var(--brand-dark);letter-spacing:.5px}
+.receipt-no{font-size:13px;font-weight:750;color:var(--brand)}
+.receipt-items{border-top:1px dashed #ecd6e4;margin-top:10px;padding-top:6px}
+.rc-item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
+.rc-item .rc-name{flex:1;min-width:0}
+.rc-item .rc-name small{color:var(--muted);font-size:11px;margin-left:5px}
+.rc-item .rc-qty{color:var(--muted);flex:0 0 auto}
+.rc-item .rc-sub{font-weight:650;flex:0 0 auto;min-width:48px;text-align:right}
+.receipt-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #ecd6e4;margin-top:6px;padding-top:8px;font-size:13px;color:#7a6080}
+.receipt-total b{color:var(--price);font-size:19px}
+.receipt-meta{margin-top:8px;font-size:12px;color:#8a6b90}
+.receipt-meta>div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.receipt-meta>div span:last-child{color:var(--ink);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.receipt-foot{border-top:1px dashed #ecd6e4;margin-top:10px;padding-top:8px;font-size:11.5px;color:var(--brand-dark);font-weight:650;text-align:center}
+.receipt-actions{display:flex;gap:10px;margin:0 0 12px}
+.ghost-btn{flex:1;border:1px solid #f0d6e4;background:#fff;color:var(--brand-dark);border-radius:12px;font-size:13.5px;font-weight:650;padding:11px 8px;min-height:44px;cursor:pointer}
+.shot-actions{display:flex;gap:12px;justify-content:center;padding:0 20px;margin-top:14px}
+.shot-btn{flex:1;max-width:200px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-size:14px;font-weight:650;text-decoration:none;cursor:pointer}
+.shot-btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+
 /* SECTION: toast */
 .toast{
   position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);
@@ -429,14 +463,35 @@ button{-webkit-tap-highlight-color:transparent}
       <span>接单号</span>
       <b id="succ-code">TR000</b>
     </div>
-    <p class="succ-items" id="succ-items"></p>
-    <div class="succ-meta">
-      <div><span>提交时间</span><span id="succ-time"></span></div>
-      <div><span>联系方式</span><span id="succ-contact"></span></div>
-      <div><span>备注</span><span id="succ-remark"></span></div>
-      <div><span>标价合计</span><span>¥<span id="succ-total">0</span></span></div>
+    <div class="pay-box">
+      <div class="pay-head">
+        <span>扫码付款（微信）</span>
+        <b>应付 ¥<span id="pay-amount">0</span></b>
+      </div>
+      <div class="pay-qr">
+        <img id="pay-qr" alt="微信收款码" data-image="https://agent.qianwen.com/uploads/22070a733d76f20f0aa5a88ff742d13e.jpg">
+      </div>
+      <p class="pay-tip">微信扫码付款，付款时在备注里写上接单号 <b id="pay-code">TR000</b>；付完把付款截图发给客服 QQ 2548949601，客服核对后确认收款。</p>
     </div>
-    <button class="kf-line" type="button" id="succ-kf">客服 QQ：2548949601<span>点击复制</span></button>
+    <div class="receipt">
+      <div class="receipt-head">
+        <span class="receipt-brand">TRdeCLUB · 订单凭证</span>
+        <span class="receipt-no" id="rc-no"></span>
+      </div>
+      <div class="receipt-items" id="rc-items"></div>
+      <div class="receipt-total"><span>合计</span><b>¥<span id="rc-total">0</span></b></div>
+      <div class="receipt-meta">
+        <div><span>下单时间</span><span id="rc-time"></span></div>
+        <div><span>联系方式</span><span id="rc-contact"></span></div>
+        <div><span>备注</span><span id="rc-remark"></span></div>
+      </div>
+      <div class="receipt-foot">截图发给客服排单 · 客服 QQ 2548949601</div>
+    </div>
+    <div class="receipt-actions">
+      <button class="ghost-btn" type="button" id="btn-shot">生成订单截图</button>
+      <button class="ghost-btn" type="button" id="btn-copy-order">复制订单信息</button>
+    </div>
+    <button class="kf-line" type="button" id="succ-kf">添加客服 QQ：2548949601<span>点击复制，去 QQ 搜索添加</span></button>
     <button class="primary-btn" type="button" id="succ-done">完成</button>
   </div>
 </section>
@@ -445,6 +500,16 @@ button{-webkit-tap-highlight-color:transparent}
 <div class="lightbox" id="lightbox">
   <img id="lightbox-img" alt="TR俱乐部价格表大图" data-image="https://agent.qianwen.com/uploads/a6504aa70f278e8fe970742d3563e91e.jpg">
   <span class="lb-tip">点击任意处关闭</span>
+</div>
+
+<!-- SECTION: shot lightbox -->
+<div class="lightbox" id="shot-lightbox">
+  <img id="shot-img" alt="订单截图">
+  <div class="shot-actions">
+    <a class="shot-btn" id="shot-dl" download="订单截图.png">保存图片</a>
+    <button class="shot-btn ghost" id="shot-close" type="button">关闭</button>
+  </div>
+  <span class="lb-tip">手机上也可以长按图片 → 保存到相册</span>
 </div>
 
 <!-- SECTION: toast -->
@@ -622,6 +687,7 @@ button{-webkit-tap-highlight-color:transparent}
   var activeCat = 'wz';
   var currentSheet = null;
   var specState = null;
+  var lastOrder = null;
   var cart = [];
   var toastTimer = null;
   var submitting = false;
@@ -912,14 +978,52 @@ button{-webkit-tap-highlight-color:transparent}
   function showSuccess(items, total, contact, remark) {
     var now = new Date();
     var pad = function (n) { return String(n).length < 2 ? '0' + n : String(n); };
-    $('#succ-code').textContent = 'TR' + Math.floor(100 + Math.random() * 900);
-    $('#succ-time').textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
-    $('#succ-contact').textContent = contact;
-    $('#succ-remark').textContent = remark || '无';
-    $('#succ-total').textContent = money(total);
-    $('#succ-items').textContent = items.map(function (i) {
-      return i.name + ' ×' + i.qty;
-    }).join('、');
+    var code = 'TR' + Math.floor(100 + Math.random() * 900);
+    var timeText = pad(now.getHours()) + ':' + pad(now.getMinutes());
+
+    lastOrder = {
+      code: code,
+      time: timeText,
+      contact: contact,
+      remark: remark || '',
+      total: money(total),
+      items: items
+    };
+
+    $('#succ-code').textContent = code;
+    $('#rc-no').textContent = code;
+    $('#rc-time').textContent = timeText;
+    $('#rc-contact').textContent = contact;
+    $('#rc-remark').textContent = remark || '无';
+    $('#rc-total').textContent = money(total);
+    $('#pay-amount').textContent = money(total);
+    $('#pay-code').textContent = code;
+
+    var wrap = $('#rc-items');
+    wrap.textContent = '';
+    items.forEach(function (i) {
+      var row = document.createElement('div');
+      row.className = 'rc-item';
+      var nm = document.createElement('span');
+      nm.className = 'rc-name';
+      nm.textContent = i.name;
+      if (i.spec) {
+        var sm = document.createElement('small');
+        sm.textContent = i.spec;
+        nm.appendChild(sm);
+      }
+      var q = document.createElement('span');
+      q.className = 'rc-qty';
+      q.textContent = '×' + i.qty;
+      var sub = document.createElement('span');
+      sub.className = 'rc-sub';
+      sub.textContent = '¥' + money(i.subtotal);
+      row.appendChild(nm);
+      row.appendChild(q);
+      row.appendChild(sub);
+      wrap.appendChild(row);
+    });
+
     openSheet('success');
   }
 
@@ -941,7 +1045,9 @@ button{-webkit-tap-highlight-color:transparent}
 
     var total = cartTotal();
     var remark = $('#co-remark').value.trim();
-    var items = cart.map(function (i) { return { name: i.name, qty: i.qty }; });
+    var items = cart.map(function (i) {
+      return { name: i.name, spec: i.spec, qty: i.qty, subtotal: Math.round(i.price * i.qty * 100) / 100 };
+    });
 
     setTimeout(function () {
       submitting = false;
@@ -957,6 +1063,11 @@ button{-webkit-tap-highlight-color:transparent}
   /* SECTION: lightbox */
   var poster = $('#poster-img');
   poster.src = poster.dataset.image;
+  var payQr = $('#pay-qr');
+  payQr.addEventListener('error', function () {
+    payQr.parentElement.classList.add('qr-fail');
+  });
+  payQr.src = payQr.dataset.image;
   var lbImg = $('#lightbox-img');
   lbImg.src = lbImg.dataset.image;
 
@@ -971,29 +1082,213 @@ button{-webkit-tap-highlight-color:transparent}
 
   /* SECTION: kf copy */
   var KF_QQ = '2548949601';
-  function copyQQ() {
-    function done() { toast('客服 QQ 已复制：' + KF_QQ); }
+
+  function copyText(text, okMsg, failMsg) {
+    function done() { toast(okMsg); }
     function fallbackCopy() {
       var ta = document.createElement('textarea');
-      ta.value = KF_QQ;
+      ta.value = text;
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { toast('客服 QQ：' + KF_QQ); }
+      try { document.execCommand('copy'); done(); } catch (e) { toast(failMsg); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(KF_QQ).then(done, fallbackCopy);
+      navigator.clipboard.writeText(text).then(done, fallbackCopy);
     } else {
       fallbackCopy();
     }
   }
 
+  function copyQQ() {
+    copyText(KF_QQ, '客服 QQ 已复制：' + KF_QQ, '客服 QQ：' + KF_QQ);
+  }
+
+  /* SECTION: order screenshot */
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function fitText(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    var t = text;
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxW) {
+      t = t.slice(0, -1);
+    }
+    return t + '…';
+  }
+
+  function buildOrderCanvas(o) {
+    var W = 360;
+    var scale = 2;
+    var n = o.items.length;
+    var FONT = '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+
+    var yBrand = 42;
+    var yCodeLabel = 72;
+    var yCode = 112;
+    var yDiv1 = 126;
+    var yFirst = 152;
+    var yDiv2 = yFirst + (n - 1) * 28 + 18;
+    var yTotal = yDiv2 + 26;
+    var yMeta0 = yTotal + 24;
+    var yDiv3 = yMeta0 + 2 * 20 + 14;
+    var yFoot = yDiv3 + 24;
+    var ySub = yFoot + 18;
+    var H = ySub + 22;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    var ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = '#ffeef7';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    drawRoundRect(ctx, 10, 10, W - 20, H - 20, 18);
+    ctx.fill();
+
+    function dashed(yy) {
+      ctx.save();
+      ctx.strokeStyle = '#ecd6e4';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(26, yy);
+      ctx.lineTo(W - 26, yy);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#a83577';
+    ctx.font = 'bold 15px ' + FONT;
+    ctx.fillText('TRdeCLUB', 26, yBrand);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#9b86a3';
+    ctx.font = '11px ' + FONT;
+    ctx.fillText('订单凭证', W - 26, yBrand);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9b86a3';
+    ctx.font = '11px ' + FONT;
+    ctx.fillText('接单号', 26, yCodeLabel);
+    ctx.fillStyle = '#d94f96';
+    ctx.font = 'bold 38px ' + FONT;
+    ctx.fillText(o.code, 26, yCode);
+
+    dashed(yDiv1);
+
+    o.items.forEach(function (it, idx) {
+      var by = yFirst + idx * 28;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#3a2740';
+      ctx.font = '13px ' + FONT;
+      var title = it.name + (it.spec ? '（' + it.spec + '）' : '');
+      ctx.fillText(fitText(ctx, title, 205), 26, by);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#7a6080';
+      ctx.font = '12px ' + FONT;
+      ctx.fillText('×' + it.qty + '   ¥' + money(it.subtotal), W - 26, by);
+    });
+
+    dashed(yDiv2);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7a6080';
+    ctx.font = '12px ' + FONT;
+    ctx.fillText('合计', 26, yTotal);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#e0487f';
+    ctx.font = 'bold 20px ' + FONT;
+    ctx.fillText('¥' + o.total, W - 26, yTotal);
+
+    var metas = [['下单时间', o.time], ['联系方式', o.contact], ['备注', o.remark || '无']];
+    metas.forEach(function (m, i) {
+      var by = yMeta0 + i * 20;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#9b86a3';
+      ctx.font = '11px ' + FONT;
+      ctx.fillText(m[0], 26, by);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#3a2740';
+      ctx.font = '12px ' + FONT;
+      ctx.fillText(fitText(ctx, String(m[1]), 210), W - 26, by);
+    });
+
+    dashed(yDiv3);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#a83577';
+    ctx.font = 'bold 12px ' + FONT;
+    ctx.fillText('扫码付款后截图发客服 · QQ ' + KF_QQ, W / 2, yFoot);
+    ctx.fillStyle = '#b79ec0';
+    ctx.font = '10px ' + FONT;
+    ctx.fillText('TRdeCLUB · 点单排单', W / 2, ySub);
+
+    return canvas;
+  }
+
+  function openOrderShot() {
+    if (!lastOrder) { toast('还没有订单可截图'); return; }
+    var canvas = buildOrderCanvas(lastOrder);
+    var dataUrl = canvas.toDataURL('image/png');
+    var img = $('#shot-img');
+    img.src = dataUrl;
+    var dl = $('#shot-dl');
+    dl.href = dataUrl;
+    dl.download = '订单-' + lastOrder.code + '.png';
+    $('#shot-lightbox').classList.add('show');
+  }
+
+  function closeOrderShot() {
+    $('#shot-lightbox').classList.remove('show');
+  }
+
+  function orderText(o) {
+    var lines = [];
+    lines.push('【TRdeCLUB · 点单】');
+    lines.push('接单号：' + o.code);
+    lines.push('下单时间：' + o.time);
+    lines.push('项目：' + o.items.map(function (i) {
+      return i.name + (i.spec ? '（' + i.spec + '）' : '') + '×' + i.qty;
+    }).join('；'));
+    lines.push('合计：¥' + o.total);
+    lines.push('联系方式：' + o.contact);
+    if (o.remark) lines.push('备注：' + o.remark);
+    lines.push('客服 QQ：' + KF_QQ);
+    return lines.join('\n');
+  }
+
+  function copyOrder() {
+    if (!lastOrder) { toast('还没有订单可复制'); return; }
+    copyText(orderText(lastOrder), '订单信息已复制，可粘贴发给客服', '复制失败，请手动截图');
+  }
+
   /* SECTION: events */
   $('#kf-copy').addEventListener('click', copyQQ);
   $('#succ-kf').addEventListener('click', copyQQ);
+  $('#btn-shot').addEventListener('click', openOrderShot);
+  $('#btn-copy-order').addEventListener('click', copyOrder);
+  $('#shot-close').addEventListener('click', closeOrderShot);
+  $('#shot-lightbox').addEventListener('click', function (e) {
+    if (e.target === $('#shot-lightbox')) closeOrderShot();
+  });
   $('#mask').addEventListener('click', closeSheet);
   $$('[data-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
 
@@ -1012,7 +1307,9 @@ button{-webkit-tap-highlight-color:transparent}
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if ($('#lightbox').classList.contains('show')) {
+      if ($('#shot-lightbox').classList.contains('show')) {
+        closeOrderShot();
+      } else if ($('#lightbox').classList.contains('show')) {
         $('#lightbox').classList.remove('show');
         document.body.style.overflow = currentSheet ? 'hidden' : '';
       } else if (currentSheet) {
